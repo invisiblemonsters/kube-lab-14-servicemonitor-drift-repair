@@ -1,0 +1,19 @@
+{
+  "apiVersion": "monitoring.coreos.com/v1",
+  "kind": "ServiceMonitor",
+  "metadata": {
+    "name": "demo-api", "namespace": "demo", "uid": "monitor-demo-1",
+    "resourceVersion": "snapshot-b",
+    "labels": {"release": "demo"},
+    "annotations": {"example.com/comment": "keep this"},
+    "ownerReferences": [
+      {"apiVersion": "observability.example.com/v1alpha1", "kind": "ScrapeBinding",
+       "name": "demo-api", "uid": "binding-demo-1", "controller": true}
+    ]
+  },
+  "spec": {
+    "selector": {"matchLabels": {"app": "old-api", "tier": "legacy"}},
+    "endpoints": [{"port": "old-metrics", "path": "/internal/metrics", "interval": "60s"}],
+    "sampleLimit": 5000
+  }
+}

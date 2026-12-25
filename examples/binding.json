@@ -1,0 +1,6 @@
+{
+  "apiVersion": "observability.example.com/v1alpha1",
+  "kind": "ScrapeBinding",
+  "metadata": {"name": "demo-api", "namespace": "demo", "uid": "binding-demo-1"},
+  "spec": {"serviceLabels": {"app": "demo-api"}, "servicePort": "metrics"}
+}
